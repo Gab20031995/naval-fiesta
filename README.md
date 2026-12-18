@@ -1,5 +1,7 @@
 # ⚓ Naval Fiesta
 
+https://gab20031995.github.io/naval-fiesta/
+
 Batalla naval para jugar en grupo: la **pantalla grande** (TV, proyector o laptop) muestra los mares de todos y cómo se van descubriendo y hundiendo los barcos, y cada jugador usa **su teléfono** para acomodar su flota en secreto y disparar en su turno. De **2 a 4 jugadores**, todos contra todos. Todo corre en el navegador, sin instalar nada.
 
 ## Cómo jugar

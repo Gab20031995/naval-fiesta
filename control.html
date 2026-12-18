@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#04122b">
+<title>Naval Fiesta · Control</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+<link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+<section id="join" class="screen">
+  <h1 class="logo">NAVAL <span>FIESTA</span></h1>
+  <p>Tu teléfono es tu puente de mando</p>
+  <label>Tu nombre<input id="name" maxlength="12" autocomplete="off" placeholder="Tu nombre"></label>
+  <label>Código de sala<input id="room" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></label>
+  <button id="joinbtn" class="big">Unirme</button>
+  <div id="joinstatus" class="status"></div>
+</section>
+
+<section id="wait" class="screen hidden">
+  <div class="me"></div>
+  <div id="plist" class="plist"></div>
+  <div id="leaderbox" class="hidden">
+    <div class="pick"><button data-k="size" data-d="-1">◀</button><span id="o-size">…</span><button data-k="size" data-d="1">▶</button></div>
+    <div class="pick"><button data-k="extra" data-d="-1">◀</button><span id="o-extra">…</span><button data-k="extra" data-d="1">▶</button></div>
+    <div class="pick"><button data-k="time" data-d="-1">◀</button><span id="o-time">…</span><button data-k="time" data-d="1">▶</button></div>
+    <button id="botbtn" class="ghost">🤖 Agregar a la computadora</button>
+    <button id="startbtn" class="big">¡Zarpar!</button>
+  </div>
+  <div id="waitinfo" class="status"></div>
+  <div id="waitmsg" class="status">Esperando a que el jugador 1 empiece…</div>
+</section>
+
+<section id="place" class="hidden page">
+  <div class="topbar"><div class="me chip"></div><span id="pl-info"></span></div>
+  <h2 class="title">Acomoda tus barcos</h2>
+  <p class="help">Arrastra un barco para moverlo. Tócalo para girarlo.</p>
+  <div id="pl-board" class="board placing"></div>
+  <div id="pl-msg" class="pmsg"></div>
+  <div class="row">
+    <button id="rotbtn" class="ghost">↻ Girar</button>
+    <button id="randbtn" class="ghost">🎲 Al azar</button>
+  </div>
+  <button id="readybtn" class="big">✅ ¡Listo!</button>
+  <div id="readybox" class="hidden">
+    <div class="status">✅ Flota lista. Esperando a los demás…</div>
+    <div id="pl-others" class="plist"></div>
+    <button id="editbtn" class="ghost">✏️ Cambiar mis barcos</button>
+  </div>
+</section>
+
+<section id="battle" class="hidden page">
+  <div class="topbar"><div class="me chip"></div><span id="b-left"></span></div>
+  <div id="b-turn" class="turnbox"><div id="b-turntext"></div><div class="tbar"><i id="b-tbar"></i></div></div>
+  <div id="b-msg" class="pmsg"></div>
+  <div id="tabs" class="tabs"></div>
+  <div id="b-hint" class="help"></div>
+  <div id="b-board" class="board"></div>
+  <button id="firebtn" class="big fire hidden">🚀 ¡Fuego!</button>
+</section>
+
+<section id="end" class="screen hidden">
+  <h2 id="e-title"></h2>
+  <ol id="e-list" class="elist"></ol>
+  <div id="e-leader" class="hidden">
+    <button id="againbtn" class="big">Jugar otra vez</button>
+    <button id="lobbybtn" class="ghost">Volver a la sala</button>
+  </div>
+  <div id="e-wait" class="status">El jugador 1 decide cuándo seguir…</div>
+</section>
+
+<div id="conn" class="conn hidden">Reconectando…</div>
+
+<script src="lib/peerjs.min.js"></script>
+<script type="module" src="js/controller.js"></script>
+</body>
+</html>

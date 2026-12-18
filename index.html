@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naval Fiesta · Pantalla</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+<link rel="stylesheet" href="css/host.css">
+</head>
+<body>
+<div class="sea-bg"></div>
+
+<section id="lobby" class="screen">
+  <div class="panel">
+    <h1 class="logo">NAVAL <span>FIESTA</span></h1>
+    <p class="tag">Batalla naval para 2 a 4 jugadores. Tu teléfono es tu puente de mando.</p>
+    <div class="lobby-grid">
+      <div class="join">
+        <div id="qr" class="qr"><div class="spinner"></div></div>
+        <div class="join-text">
+          <div class="step">1. Escanea el código con tu teléfono</div>
+          <div class="step small">o entra a <b id="joinurl">…</b></div>
+          <div class="step">Sala: <b id="code" class="code">····</b></div>
+          <div id="netstatus" class="netstatus">Conectando con el servidor…</div>
+        </div>
+      </div>
+      <div class="side">
+        <div id="slots" class="slots"></div>
+        <div class="options">
+          <label>Tablero <button id="opt-size" class="opt"></button></label>
+          <label>Si aciertas <button id="opt-extra" class="opt"></button></label>
+          <label>Tiempo por turno <button id="opt-time" class="opt"></button></label>
+        </div>
+        <button id="start" class="go" disabled>Empezar</button>
+        <div class="row-small">
+          <button id="add-bot" class="small-btn">🤖 Agregar a la computadora</button>
+        </div>
+        <div class="hint">Mínimo 2 jugadores. Si solo hay un teléfono, agrega a la computadora como rival. El jugador 1 también puede empezar desde su teléfono.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="place" class="screen hidden">
+  <div class="panel narrow">
+    <h2 class="big-title">⚓ ¡Acomoden sus barcos!</h2>
+    <p class="tag">Cada jugador acomoda su flota en su teléfono, sin que los demás la vean, y toca <b>¡Listo!</b></p>
+    <div id="fleetinfo" class="fleetinfo"></div>
+    <div id="place-list" class="place-list"></div>
+    <div class="row">
+      <button id="force" class="small-btn">Empezar ya (barcos al azar para quien falte)</button>
+      <button id="place-lobby" class="small-btn">Volver a la sala</button>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <header class="topbar">
+    <div class="brand">NAVAL <span>FIESTA</span></div>
+    <div id="turnbox" class="turnbox">
+      <div id="turntext" class="turntext"></div>
+      <div class="tbar"><i id="tbar"></i></div>
+    </div>
+    <div id="msg" class="msg"></div>
+  </header>
+  <main id="boards" class="boards"></main>
+</section>
+
+<section id="final" class="overlay hidden">
+  <div class="panel">
+    <h2 id="f-title"></h2>
+    <ol id="f-list" class="scores"></ol>
+    <div class="row">
+      <button id="again" class="go">Jugar otra vez</button>
+      <button id="tolobby" class="small-btn">Volver a la sala</button>
+    </div>
+    <div class="hint">El jugador 1 también puede continuar desde su teléfono.</div>
+  </div>
+</section>
+
+<button id="fs" class="fs" title="Pantalla completa">⛶</button>
+
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>
